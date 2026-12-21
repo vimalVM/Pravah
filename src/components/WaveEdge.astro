@@ -1,0 +1,49 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['wave-edge', className]} aria-hidden="true">
+  <div class="wave-edge__track">
+    <svg viewBox="0 0 1440 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M0 44 C180 4, 360 84, 540 44 C720 4, 900 84, 1080 44 C1260 4, 1350 44, 1440 44 L1440 84 L0 84 Z"
+        fill="#fda1af"
+      />
+    </svg>
+    <svg viewBox="0 0 1440 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M0 44 C180 4, 360 84, 540 44 C720 4, 900 84, 1080 44 C1260 4, 1350 44, 1440 44 L1440 84 L0 84 Z"
+        fill="#fda1af"
+      />
+    </svg>
+  </div>
+</div>
+
+<style>
+  .wave-edge {
+    position: relative;
+    width: 100%;
+    height: clamp(2.2rem, 5vw, 3.75rem);
+    overflow: hidden;
+    line-height: 0;
+    margin-bottom: -1px;
+  }
+
+  .wave-edge__track {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    animation: pravah-wave-drift 18s linear infinite;
+    will-change: transform;
+  }
+
+  .wave-edge__track svg {
+    width: 50%;
+    height: 100%;
+    flex-shrink: 0;
+  }
+</style>

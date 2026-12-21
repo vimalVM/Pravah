@@ -1,0 +1,168 @@
+---
+import type { ClientItem } from '../content/clients';
+import { SERVICES } from '../content/services';
+
+interface Props {
+  client: ClientItem;
+}
+
+const { client } = Astro.props;
+const serviceTitleMap = new Map(SERVICES.map((s) => [s.id, s.title]));
+const serviceLabels = client.services.map((id) => serviceTitleMap.get(id) ?? id);
+---
+
+<article class="client-card">
+  <a href={`/work/${client.slug}`} class="client-card__link">
+    <div class="client-card__media">
+      <img
+        src={client.thumbnailSrc}
+        alt={client.thumbnailAlt}
+        width={client.thumbnailWidth}
+        height={client.thumbnailHeight}
+        loading="lazy"
+        decoding="async"
+        class="client-card__img"
+      />
+      <div class="client-card__overlay" aria-hidden="true">
+        <span>View project →</span>
+      </div>
+    </div>
+
+    <div class="client-card__body">
+      <div class="client-card__head">
+        <h3 class="client-card__title">{client.name}</h3>
+        {client.subtitle && <span class="client-card__sub">{client.subtitle}</span>}
+      </div>
+
+      <p class="client-card__desc">{client.description}</p>
+
+      <ul class="client-card__tags" aria-label={`Services provided for ${client.name}`}>
+        {serviceLabels.map((label) => <li class="client-card__tag">{label}</li>)}
+      </ul>
+    </div>
+  </a>
+</article>
+
+<style>
+  .client-card {
+    border: var(--border-pink);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--red);
+    transition: transform 300ms var(--ease-flow), border-color 260ms var(--ease-flow);
+  }
+
+  .client-card:hover,
+  .client-card:focus-within {
+    border-color: var(--pink);
+    transform: translateY(-5px);
+  }
+
+  .client-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .client-card__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--white);
+  }
+
+  .client-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 420ms var(--ease-flow);
+  }
+
+  .client-card__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-4);
+    background: linear-gradient(to top, rgba(31, 31, 31, 0.72), transparent 60%);
+    opacity: 0;
+    transition: opacity 260ms var(--ease-flow);
+  }
+
+  .client-card__overlay span {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--pink);
+    color: var(--ink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .client-card__link:hover .client-card__img,
+  .client-card__link:focus-visible .client-card__img {
+    transform: scale(1.04);
+  }
+
+  .client-card__link:hover .client-card__overlay,
+  .client-card__link:focus-visible .client-card__overlay {
+    opacity: 1;
+  }
+
+  .client-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .client-card__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .client-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.85rem);
+    color: var(--white);
+  }
+
+  .client-card__sub {
+    color: var(--pink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .client-card__desc {
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--white);
+    max-width: 58ch;
+  }
+
+  .client-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: var(--space-2) 0 0;
+    margin: auto 0 0;
+  }
+
+  .client-card__tag {
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-pill);
+    border: var(--border-pink);
+    color: var(--pink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,70 @@
+/* Pravah Creative Studio — Design Tokens
+ * Only the four brand hues are allowed anywhere in the site.
+ */
+
+:root {
+  /* Colors */
+  --red: #860004;
+  --pink: #fda1af;
+  --white: #ffffff;
+  --ink: #1f1f1f;
+
+  /* Semantic aliases */
+  --bg: var(--red);
+  --fg: var(--white);
+  --accent: var(--pink);
+  --accent-fg: var(--ink);
+  --shadow: var(--ink);
+
+  /* Typography — swap these one line at a time if licensed WOFF2s are added to /public/fonts/ */
+  --font-display: 'Yeseva One', Georgia, 'Times New Roman', serif;
+  --font-body: 'Cooper Hewitt', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'Sacramento', Georgia, cursive;
+  --font-caps: 'Montserrat', 'Cooper Hewitt', sans-serif;
+
+  /* Type scale */
+  --text-xs: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-sm: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+  --text-xl: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
+  --text-2xl: clamp(2.25rem, 1.6rem + 2.8vw, 4.25rem);
+  --text-hero: clamp(2.4rem, 1.4rem + 4.4vw, 5.25rem);
+  --text-giant: clamp(4.5rem, 22vw, 21rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* Layout */
+  --container-max: 76rem;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --measure: 65ch;
+  --header-height: 4.75rem;
+
+  /* Borders & radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-pill: 999px;
+  --border-pink: 1px solid rgba(253, 161, 175, 0.35);
+  --border-pink-strong: 2px solid var(--pink);
+
+  /* Motion */
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-base: 480ms;
+  --duration-slow: 900ms;
+
+  /* Layers */
+  --z-base: 1;
+  --z-header: 40;
+  --z-menu: 60;
+  --z-skip: 100;
+}

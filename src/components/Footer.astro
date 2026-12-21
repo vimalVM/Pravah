@@ -1,0 +1,204 @@
+---
+import { SITE } from '../content/site';
+import LogoMark from './LogoMark.astro';
+
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/privacy', label: 'Privacy notice' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="/" class="site-footer__logo-link" aria-label="Pravah Creative Studio — Home">
+        <LogoMark class="site-footer__logo" decorative />
+      </a>
+      <p class="site-footer__tagline">{SITE.tagline}</p>
+      <p class="site-footer__meaning">
+        <span lang="hi">{SITE.hindiWord}</span> (Pravah) means flow.
+      </p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Studio</h2>
+      <ul class="site-footer__list">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="site-footer__link">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Connect</h2>
+      <ul class="site-footer__list">
+        <li>
+          {
+            SITE.contact.emailConfigured ? (
+              <a href={`mailto:${SITE.contact.email}`} class="site-footer__link">
+                {SITE.contact.email}
+              </a>
+            ) : (
+              <span class="site-footer__placeholder">
+                Email: {SITE.contact.email}
+              </span>
+            )
+          }
+        </li>
+        <li>
+          {
+            SITE.contact.phoneHref ? (
+              <a href={SITE.contact.phoneHref} class="site-footer__link">
+                {SITE.contact.phoneDisplay}
+              </a>
+            ) : (
+              <span class="site-footer__placeholder">Phone: {SITE.contact.phoneDisplay}</span>
+            )
+          }
+        </li>
+        <li>
+          {
+            SITE.contact.whatsappHref ? (
+              <a
+                href={SITE.contact.whatsappHref}
+                class="site-footer__link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp ({SITE.contact.whatsappDisplay})
+              </a>
+            ) : (
+              <span class="site-footer__placeholder">
+                WhatsApp: {SITE.contact.whatsappDisplay}
+              </span>
+            )
+          }
+        </li>
+        <li>
+          {
+            SITE.contact.instagramHref ? (
+              <a
+                href={SITE.contact.instagramHref}
+                class="site-footer__link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram ({SITE.contact.instagramDisplay})
+              </a>
+            ) : (
+              <span class="site-footer__placeholder">
+                Instagram: {SITE.contact.instagramDisplay}
+              </span>
+            )
+          }
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>&copy; {year} {SITE.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--red);
+    border-top: var(--border-pink);
+    padding-block: clamp(2.5rem, 5vw, 4rem) var(--space-5);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+
+  .site-footer__logo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: var(--space-3);
+  }
+
+  .site-footer__logo-link :global(.site-footer__logo) {
+    height: 2.6rem;
+    width: auto;
+  }
+
+  .site-footer__tagline {
+    color: var(--white);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+  }
+
+  .site-footer__meaning {
+    color: var(--pink);
+    font-size: var(--text-xs);
+  }
+
+  .site-footer__heading {
+    color: var(--pink);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+
+  .site-footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .site-footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--white);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-flow),
+      transform var(--duration-fast) var(--ease-flow);
+  }
+
+  .site-footer__link:hover,
+  .site-footer__link:focus-visible {
+    color: var(--pink);
+    transform: translateX(4px);
+  }
+
+  .site-footer__placeholder {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--white);
+    font-size: var(--text-sm);
+    opacity: 0.88;
+  }
+
+  .site-footer__bottom {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: var(--border-pink);
+    color: var(--pink);
+    font-size: var(--text-xs);
+  }
+</style>

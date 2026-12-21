@@ -1,0 +1,51 @@
+/* Motion primitives, CSS View Transitions, looping keyframes & hover polish.
+ * Only transform, opacity, clip-path and SVG stroke are animated.
+ * Content defaults to VISIBLE so resizing/minimizing never hides sections.
+ */
+
+/* Cross-document CSS View Transitions (zero JS, strict-CSP friendly) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-flow);
+}
+
+/* Slow drifting bottom wave */
+@keyframes pravah-wave-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Hero intro entrance */
+@keyframes pravah-rise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.js-motion [data-hero-rise] {
+  animation: pravah-rise 0.85s var(--ease-flow) both;
+}
+
+html.js-motion [data-hero-rise='1'] {
+  animation-delay: 0.16s;
+}
+html.js-motion [data-hero-rise='2'] {
+  animation-delay: 0.32s;
+}
+html.js-motion [data-hero-rise='3'] {
+  animation-delay: 0.48s;
+}

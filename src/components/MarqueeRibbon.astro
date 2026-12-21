@@ -1,0 +1,107 @@
+---
+import { SERVICES } from '../content/services';
+---
+
+<nav class="service-strip" aria-label="Core services">
+  <div class="container">
+    <ul class="service-strip__list">
+      {
+        SERVICES.map((service) => (
+          <li class="service-strip__item">
+            <a href={`/services#${service.id}`} class="service-strip__link">
+              <span class="service-strip__dot" aria-hidden="true">✦</span>
+              <span>{service.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .service-strip {
+    width: 100%;
+    background-color: var(--pink);
+    color: var(--ink);
+    padding-block: clamp(0.85rem, 1.8vw, 1.15rem);
+  }
+
+  .service-strip__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(0.5rem, 1.5vw, 1rem) clamp(1rem, 2.5vw, 2rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  @media (max-width: 479px) {
+    .service-strip__list {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .service-strip__list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+    }
+  }
+
+  .service-strip__item {
+    display: flex;
+    justify-content: center;
+  }
+
+  .service-strip__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding-block: 0.25rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 1.45vw, 1.25rem);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: normal;
+    transition: transform 240ms var(--ease-flow), opacity 240ms var(--ease-flow);
+  }
+
+  .service-strip__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.35rem;
+    height: 2px;
+    background-color: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms var(--ease-flow);
+  }
+
+  .service-strip__link:hover,
+  .service-strip__link:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .service-strip__link:hover::after,
+  .service-strip__link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .service-strip__dot {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    opacity: 0.75;
+    flex-shrink: 0;
+  }
+</style>

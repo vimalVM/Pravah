@@ -1,0 +1,44 @@
+{
+  "name": "pravah-creative-studio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "audit": "npm audit --audit-level=high",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/cooper-hewitt": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/sacramento": "^5.3.1",
+    "@fontsource/yeseva-one": "^5.3.1",
+    "astro": "^7.5.2",
+    "gsap": "^3.15.1",
+    "resend": "^6.50.0",
+    "three": "0.128.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/three": "0.128.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^1.6.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  }
+}

@@ -1,0 +1,70 @@
+---
+import { SITE } from '../content/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  includeOrgSchema?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  includeOrgSchema = false,
+} = Astro.props;
+
+const siteBase = (import.meta.env.PUBLIC_SITE_URL || SITE.url).replace(/\/$/, '');
+const canonicalUrl = new URL(canonicalPath, `${siteBase}/`).toString();
+const ogImageUrl = new URL('/og-image.png', `${siteBase}/`).toString();
+const fullTitle = title === SITE.name ? title : `${title} — ${SITE.name}`;
+
+// Static compile-time Organization structured data (no user/dynamic input).
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  alternateName: SITE.shortName,
+  url: siteBase,
+  description: SITE.description,
+  logo: new URL('/favicon.svg', `${siteBase}/`).toString(),
+  ...(SITE.contact.emailConfigured ? { email: SITE.contact.email } : {}),
+  ...(SITE.contact.instagramHref ? { sameAs: [SITE.contact.instagramHref] } : {}),
+};
+
+const safeJsonLd = JSON.stringify(orgSchema).replace(/</g, '\\u003c');
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#860004" />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Pravah Creative Studio — Social media that looks like your brand." />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+{
+  includeOrgSchema && (
+    <script is:inline type="application/ld+json" set:html={safeJsonLd} />
+  )
+}

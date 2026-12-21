@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GiantWord from '../components/GiantWord.astro';
+import ClientCard from '../components/ClientCard.astro';
+import { CLIENTS, HAS_CLIENTS, TOTAL_CLIENTS_COUNT } from '../content/clients';
+import { SITE } from '../content/site';
+---
+
+<BaseLayout
+  title="Work"
+  description="Client projects, photos and Instagram reels crafted by Pravah Creative Studio."
+  noindex={!HAS_CLIENTS}
+>
+  <section class="section section--has-giant">
+    <div class="container section-content">
+      <span class="section-eyebrow">Projects</span>
+      <h1 class="page-title">Selected work.</h1>
+      <p class="work-note">Worked with {TOTAL_CLIENTS_COUNT} clients — a few featured here.</p>
+
+      {
+        HAS_CLIENTS ? (
+          <div class="work-grid">
+            {CLIENTS.map((client) => (
+              <ClientCard client={client} />
+            ))}
+          </div>
+        ) : (
+          <div class="empty-work" data-reveal="fade">
+            <p class="section-lead">
+              Ready for your real client projects — share each client’s name, services, short
+              summary, photos and Instagram link to publish them here.
+            </p>
+            <div class="empty-work__actions">
+              <a href="/contact" class="btn">{SITE.copy.heroCta}</a>
+              <a href="/" class="btn btn--outline">Back to Home</a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+    <GiantWord text="Work" direction="left" />
+  </section>
+</BaseLayout>
+
+<style>
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    color: var(--white);
+    margin-bottom: var(--space-2);
+  }
+
+  .work-note {
+    color: var(--pink);
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-5);
+  }
+
+  .section-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .work-grid {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 720px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .empty-work {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border: 1.5px dashed rgba(253, 161, 175, 0.55);
+    border-radius: var(--radius-md);
+    max-width: 44rem;
+  }
+
+  .empty-work__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

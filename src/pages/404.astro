@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GiantWord from '../components/GiantWord.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <section class="section section--has-giant not-found">
+    <div class="container section-content not-found__inner">
+      <span class="section-eyebrow">404</span>
+      <h1 class="page-title">This page drifted out of flow.</h1>
+      <p class="section-lead">
+        The link you followed may be broken or moved. Let's get you back on track.
+      </p>
+      <div class="not-found__actions">
+        <a href="/" class="btn">Back to Home</a>
+        <a href="/contact" class="btn btn--outline">Start a project</a>
+      </div>
+    </div>
+    <GiantWord text="404" direction="left" />
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 60svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .section-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    color: var(--white);
+    max-width: 15ch;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+</style>

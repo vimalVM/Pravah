@@ -1,0 +1,93 @@
+---
+import { getLogoPathD, LOGO_SHADOW_TRANSFORM, LOGO_VIEWBOX } from '../lib/logo-svg';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const pathD = getLogoPathD();
+---
+
+<div
+  class:list={['logo-3d', className]}
+  data-logo-3d
+  role="img"
+  aria-label="Pravah"
+  tabindex="0"
+  title="Tap or press Enter to replay logo animation"
+>
+  <!-- Instant static SVG rendered from the exact same approved DATA coordinates -->
+  <svg
+    class="logo-3d__poster"
+    data-logo-poster
+    viewBox={LOGO_VIEWBOX}
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={pathD} fill="#1f1f1f" fill-rule="evenodd" transform={LOGO_SHADOW_TRANSFORM} />
+    <path d={pathD} fill="#ffffff" fill-rule="evenodd" />
+  </svg>
+  <div class="logo-3d__stage" data-logo-stage aria-hidden="true"></div>
+</div>
+
+<script>
+  import '../scripts/logo-3d';
+</script>
+
+<style>
+  .logo-3d {
+    position: relative;
+    width: 100%;
+    height: clamp(11rem, 25vw, 19rem);
+    touch-action: pan-y;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .logo-3d:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 6px;
+    border-radius: var(--radius-md);
+  }
+
+  .logo-3d__poster {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(100%, 44rem);
+    height: 100%;
+    transition: opacity 320ms var(--ease-flow);
+    pointer-events: none;
+  }
+
+  .logo-3d__stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .logo-3d__stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .logo-3d.is-ready .logo-3d__poster {
+    opacity: 0;
+  }
+
+  .logo-3d :global(.logo-3d__alt) {
+    margin: 0;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 15vw, 10rem);
+    line-height: 1;
+  }
+</style>

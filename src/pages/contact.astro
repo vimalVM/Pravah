@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import GiantWord from '../components/GiantWord.astro';
+import { SITE } from '../content/site';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Start a project with Pravah Creative Studio. Send an enquiry or reach us directly."
+>
+  <section class="section section--has-giant">
+    <div class="container section-content">
+      <span class="section-eyebrow">Contact</span>
+      <h1 class="page-title">Start a project.</h1>
+      <p class="section-lead contact-intro">
+        Tell us what you are building. We'll read every enquiry carefully and get back to you.
+      </p>
+
+      <div class="contact-layout">
+        <div class="contact-layout__form">
+          <ContactForm />
+        </div>
+
+        <aside class="contact-layout__direct" aria-label="Direct contact details">
+          <h2 class="direct__title">Direct links</h2>
+          <ul class="direct__list">
+            <li>
+              <span class="direct__label">Email</span>
+              {
+                SITE.contact.emailConfigured ? (
+                  <a href={`mailto:${SITE.contact.email}`} class="text-link">
+                    {SITE.contact.email}
+                  </a>
+                ) : (
+                  <span class="direct__value">{SITE.contact.email} (placeholder)</span>
+                )
+              }
+            </li>
+            <li>
+              <span class="direct__label">Phone</span>
+              {
+                SITE.contact.phoneHref ? (
+                  <a href={SITE.contact.phoneHref} class="text-link">
+                    {SITE.contact.phoneDisplay}
+                  </a>
+                ) : (
+                  <span class="direct__value">{SITE.contact.phoneDisplay}</span>
+                )
+              }
+            </li>
+            <li>
+              <span class="direct__label">WhatsApp</span>
+              {
+                SITE.contact.whatsappHref ? (
+                  <a
+                    href={SITE.contact.whatsappHref}
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Chat on WhatsApp →
+                  </a>
+                ) : (
+                  <span class="direct__value">{SITE.contact.whatsappDisplay}</span>
+                )
+              }
+            </li>
+            <li>
+              <span class="direct__label">Instagram</span>
+              {
+                SITE.contact.instagramHref ? (
+                  <a
+                    href={SITE.contact.instagramHref}
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {SITE.contact.instagramDisplay} →
+                  </a>
+                ) : (
+                  <span class="direct__value">{SITE.contact.instagramDisplay}</span>
+                )
+              }
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+    <GiantWord text="Hello" direction="right" />
+  </section>
+
+  {
+    turnstileSiteKey && (
+      <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      />
+    )
+  }
+</BaseLayout>
+
+<style>
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    color: var(--white);
+    margin-bottom: var(--space-4);
+  }
+
+  .section-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-intro {
+    margin-bottom: var(--space-7);
+  }
+
+  .contact-layout {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  @media (min-width: 920px) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    }
+  }
+
+  .contact-layout__direct {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: var(--border-pink);
+    border-radius: var(--radius-md);
+  }
+
+  .direct__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.9rem);
+    color: var(--white);
+    margin-bottom: var(--space-5);
+  }
+
+  .direct__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .direct__label {
+    display: block;
+    color: var(--pink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-1);
+  }
+
+  .direct__value {
+    color: var(--white);
+    font-size: var(--text-base);
+    word-break: break-word;
+  }
+</style>

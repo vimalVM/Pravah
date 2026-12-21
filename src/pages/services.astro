@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GiantWord from '../components/GiantWord.astro';
+import HowWeWork from '../components/HowWeWork.astro';
+import { SERVICES } from '../content/services';
+import { SITE } from '../content/site';
+---
+
+<BaseLayout
+  title="Services"
+  description="Content creation, social media management, website development and workflow automation."
+>
+  <section class="section section--has-giant">
+    <div class="container section-content">
+      <span class="section-eyebrow">Services</span>
+      <h1 class="page-title">What we build.</h1>
+      <p class="section-lead">Four core capabilities — tight, measurable and built around your brand.</p>
+    </div>
+    <GiantWord text="Services" direction="left" />
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="services-grid">
+        {
+          SERVICES.map((service) => (
+            <article id={service.id} class="card service-card" data-reveal="lift" data-tilt-card>
+              <span class="card__num" aria-hidden="true">{service.indexLabel}</span>
+              <h2 class="card__title">{service.title}</h2>
+              <p class="card__body">{service.summary}</p>
+              <ul class="card__list">
+                {service.highlights.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered section--has-giant">
+    <div class="container section-content">
+      <span class="section-eyebrow">Process</span>
+      <h2 class="section-title" data-reveal="fade">How we work.</h2>
+      <HowWeWork />
+      <div class="section-cta">
+        <a href="/contact" class="btn">{SITE.copy.heroCta}</a>
+      </div>
+    </div>
+    <GiantWord text="Process" direction="right" />
+  </section>
+</BaseLayout>
+
+<style>
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    color: var(--white);
+    margin-bottom: var(--space-4);
+  }
+
+  .section-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .services-grid {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .service-card {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .section-cta {
+    margin-top: var(--space-6);
+  }
+</style>

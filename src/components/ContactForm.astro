@@ -1,0 +1,350 @@
+---
+import { SERVICES } from '../content/services';
+import { SITE } from '../content/site';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<form
+  class="contact-form"
+  data-contact-form
+  data-fallback-email={SITE.contact.emailConfigured ? SITE.contact.email : ''}
+  novalidate
+>
+  <div class="contact-form__row">
+    <div class="field">
+      <label class="field__label" for="contact-name">
+        Name <span class="field__req" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="contact-name"
+        name="name"
+        type="text"
+        class="field__input"
+        autocomplete="name"
+        maxlength="100"
+        required
+        aria-describedby="error-name"
+      />
+      <p id="error-name" class="field__error" data-error-for="name" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="contact-email">
+        Email <span class="field__req" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        class="field__input"
+        autocomplete="email"
+        maxlength="254"
+        required
+        aria-describedby="error-email"
+      />
+      <p id="error-email" class="field__error" data-error-for="email" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="contact-form__row">
+    <div class="field">
+      <label class="field__label" for="contact-phone">Phone (optional)</label>
+      <input
+        id="contact-phone"
+        name="phone"
+        type="tel"
+        class="field__input"
+        autocomplete="tel"
+        maxlength="30"
+        aria-describedby="error-phone"
+      />
+      <p id="error-phone" class="field__error" data-error-for="phone" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="contact-business">Business name (optional)</label>
+      <input
+        id="contact-business"
+        name="businessName"
+        type="text"
+        class="field__input"
+        autocomplete="organization"
+        maxlength="120"
+        aria-describedby="error-businessName"
+      />
+      <p id="error-businessName" class="field__error" data-error-for="businessName" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="contact-service">
+      Service of interest <span class="field__req" aria-hidden="true">*</span>
+    </label>
+    <select
+      id="contact-service"
+      name="service"
+      class="field__input field__select"
+      required
+      aria-describedby="error-service"
+    >
+      <option value="">Select a service</option>
+      {SERVICES.map((service) => <option value={service.id}>{service.title}</option>)}
+    </select>
+    <p id="error-service" class="field__error" data-error-for="service" role="alert"></p>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="contact-message">
+      Message <span class="field__req" aria-hidden="true">*</span>
+    </label>
+    <textarea
+      id="contact-message"
+      name="message"
+      rows="5"
+      class="field__input field__textarea"
+      maxlength="3000"
+      required
+      placeholder="Tell us about your brand, goals and what you would like to create."
+      aria-describedby="error-message"
+    ></textarea>
+    <p id="error-message" class="field__error" data-error-for="message" role="alert"></p>
+  </div>
+
+  <!-- Honeypot field (hidden from real users and assistive tech) -->
+  <div class="hp-field" aria-hidden="true">
+    <label for="contact-website">Leave this field empty</label>
+    <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="field field--checkbox">
+    <input
+      id="contact-consent"
+      name="consent"
+      type="checkbox"
+      class="field__checkbox"
+      required
+      aria-describedby="error-consent"
+    />
+    <label class="field__checkbox-label" for="contact-consent">
+      I agree to the <a href="/privacy" class="text-link field__inline-link">privacy notice</a> and
+      allow Pravah Creative Studio to reply to my enquiry.
+      <span class="field__req" aria-hidden="true">*</span>
+    </label>
+  </div>
+  <p id="error-consent" class="field__error" data-error-for="consent" role="alert"></p>
+
+  <div class="field">
+    {
+      turnstileSiteKey ? (
+        <div
+          class="cf-turnstile"
+          data-sitekey={turnstileSiteKey}
+          data-theme="dark"
+          data-size="flexible"
+        />
+      ) : (
+        <p class="turnstile-note">
+          Spam protection (Cloudflare Turnstile) will appear here once{' '}
+          <code>PUBLIC_TURNSTILE_SITE_KEY</code> is configured.
+        </p>
+      )
+    }
+    <p id="error-turnstileToken" class="field__error" data-error-for="turnstileToken" role="alert"></p>
+  </div>
+
+  <div class="contact-form__actions">
+    <button type="submit" class="btn" data-submit-btn>Send enquiry</button>
+  </div>
+
+  <div
+    class="form-status"
+    data-form-status
+    data-state="idle"
+    role="status"
+    aria-live="polite"
+  ></div>
+</form>
+
+<script>
+  import '../scripts/contact-form';
+</script>
+
+<style>
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 44rem;
+  }
+
+  .contact-form__row {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .contact-form__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .field__label {
+    color: var(--white);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .field__req {
+    color: var(--pink);
+  }
+
+  .field__input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid rgba(253, 161, 175, 0.55);
+    background-color: var(--red);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.4;
+    transition: border-color var(--duration-fast) var(--ease-flow),
+      background-color var(--duration-fast) var(--ease-flow);
+  }
+
+  .field__input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .field__input:hover {
+    border-color: var(--pink);
+  }
+
+  .field__input:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 2px;
+    border-color: var(--white);
+  }
+
+  .field__input[aria-invalid='true'] {
+    border-color: var(--white);
+    box-shadow: 0 0 0 2px var(--pink);
+  }
+
+  .field__select option {
+    background-color: var(--red);
+    color: var(--white);
+  }
+
+  .field__textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  .field--checkbox {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .field__checkbox {
+    width: 1.35rem;
+    height: 1.35rem;
+    min-width: 1.35rem;
+    margin-top: 0.25rem;
+    accent-color: var(--pink);
+    cursor: pointer;
+  }
+
+  .field__checkbox-label {
+    color: var(--white);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .field__inline-link {
+    min-height: auto;
+    display: inline;
+  }
+
+  .field__error {
+    color: var(--pink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    min-height: 1em;
+  }
+
+  .field__error:empty {
+    display: none;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .turnstile-note {
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-pink);
+    border-radius: var(--radius-sm);
+    color: var(--pink);
+    font-size: var(--text-xs);
+  }
+
+  .turnstile-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .contact-form__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .btn[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .form-status {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .form-status[data-state='idle'] {
+    display: none;
+  }
+
+  .form-status[data-state='sending'] {
+    color: var(--pink);
+  }
+
+  .form-status[data-state='success'] {
+    padding: var(--space-4);
+    border: 2px solid var(--pink);
+    border-radius: var(--radius-sm);
+    background-color: var(--pink);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .form-status[data-state='error'] {
+    padding: var(--space-4);
+    border: 2px solid var(--pink);
+    border-radius: var(--radius-sm);
+    color: var(--white);
+  }
+</style>

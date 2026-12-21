@@ -1,0 +1,395 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo3D from '../components/Logo3D.astro';
+import WaveEdge from '../components/WaveEdge.astro';
+import MarqueeRibbon from '../components/MarqueeRibbon.astro';
+import GiantWord from '../components/GiantWord.astro';
+import ClientCard from '../components/ClientCard.astro';
+import HowWeWork from '../components/HowWeWork.astro';
+import { SITE } from '../content/site';
+import { SERVICES, PROBLEMS, DIFFERENTIATORS } from '../content/services';
+import { CLIENTS, HAS_CLIENTS, TOTAL_CLIENTS_COUNT } from '../content/clients';
+---
+
+<BaseLayout title={SITE.name} description={SITE.description} includeOrgSchema>
+  <!-- 1. Hero -->
+  <section class="hero" data-hero-section>
+    <div class="container hero__inner" data-hero-parallax>
+      <div class="hero__logo">
+        <Logo3D />
+      </div>
+
+      <h1 class="hero__title" data-hero-rise="1">{SITE.copy.heroHeadline}</h1>
+      <p class="hero__subtitle" data-hero-rise="2">{SITE.copy.heroSupporting}</p>
+
+      <div class="hero__actions" data-hero-rise="3">
+        <a href="/work" class="btn">View projects →</a>
+        <a href="/contact" class="btn btn--outline">{SITE.copy.heroCta}</a>
+      </div>
+    </div>
+
+    <div class="hero__wave">
+      <WaveEdge />
+    </div>
+  </section>
+
+  <!-- 2. Flowing service ribbon -->
+  <MarqueeRibbon />
+
+  <!-- 3. Core Services (4 focused pillars, linking straight to details) -->
+  <section class="section section--has-giant" id="services">
+    <div class="container section-content">
+      <span class="section-eyebrow">What we do</span>
+      <h2 class="section-title" data-reveal="fade">Four ways we move brands forward.</h2>
+
+      <div class="grid-4">
+        {
+          SERVICES.map((service) => (
+            <a
+              href={`/services#${service.id}`}
+              class="card service-link-card"
+              data-reveal="lift"
+              data-tilt-card
+            >
+              <span class="card__num" aria-hidden="true">{service.indexLabel}</span>
+              <h3 class="card__title">{service.title}</h3>
+              <p class="card__body">{service.summary}</p>
+              <span class="service-link-card__more">
+                Explore <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <GiantWord text="Services" direction="left" />
+  </section>
+
+  <!-- 4. Selected Projects hub (diverts cleanly to client work / Instagram reels) -->
+  <section class="section section--bordered section--has-giant" id="projects">
+    <div class="container section-content">
+      <div class="section-head-row">
+        <div>
+          <span class="section-eyebrow">Projects</span>
+          <h2 class="section-title" data-reveal="fade">Selected client work.</h2>
+          <p class="projects-note">Worked with {TOTAL_CLIENTS_COUNT} clients — a few featured here.</p>
+        </div>
+        <a href="/work" class="text-link">All projects →</a>
+      </div>
+
+      {
+        HAS_CLIENTS ? (
+          <div class="clients-grid">
+            {CLIENTS.slice(0, 4).map((client) => (
+              <ClientCard client={client} />
+            ))}
+          </div>
+        ) : (
+          <div class="project-preview-grid">
+            {
+              ['01', '02', '03'].map((slot) => (
+                <a href="/work" class="project-slot" data-reveal="unmask" data-tilt-card>
+                  <span class="project-slot__num" aria-hidden="true">{slot}</span>
+                  <h3 class="project-slot__title">Client showcase slot</h3>
+                  <p class="project-slot__meta">Photos &amp; Instagram link ready to add</p>
+                </a>
+              ))
+            }
+          </div>
+        )
+      }
+    </div>
+    <GiantWord text="Work" direction="right" />
+  </section>
+
+  <!-- 5. Compact snapshot: What we fix + Why Pravah -->
+  <section class="section section--bordered section--has-giant">
+    <div class="container section-content snapshot-grid">
+      <div>
+        <span class="section-eyebrow">{SITE.copy.problemHeading}</span>
+        <ul class="compact-list">
+          {
+            PROBLEMS.map((item, i) => (
+              <li class="compact-list__item" data-reveal="slide">
+                <span class="compact-list__index" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <span class="section-eyebrow">Why Pravah</span>
+        <ul class="compact-list">
+          {
+            DIFFERENTIATORS.map((item, i) => (
+              <li class="compact-list__item" data-reveal="slide">
+                <span class="compact-list__index" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <GiantWord text={SITE.hindiWord} lang="hi" direction="left" />
+  </section>
+
+  <!-- 6. Compact 4-step process -->
+  <section class="section section--bordered section--has-giant">
+    <div class="container section-content">
+      <div class="section-head-row">
+        <div>
+          <span class="section-eyebrow">Process</span>
+          <h2 class="section-title" data-reveal="fade">How we work.</h2>
+        </div>
+        <a href="/about" class="text-link">Meet the team →</a>
+      </div>
+      <HowWeWork />
+    </div>
+    <GiantWord text="Flow" direction="right" />
+  </section>
+
+  <!-- 7. Closing CTA -->
+  <section class="section section--bordered closing">
+    <div class="container closing__inner" data-reveal="fade">
+      <p class="script-accent">{SITE.copy.closingScript}</p>
+      <h2 class="caps-closing">{SITE.copy.closingLine}</h2>
+      <div class="closing__actions">
+        <a href="/contact" class="btn">{SITE.copy.heroCta}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(1rem, 2.6vw, 2rem);
+    background-color: var(--red);
+    overflow: clip;
+  }
+
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(0.75rem, 1.8vw, 1.25rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    will-change: transform;
+  }
+
+  .hero__logo {
+    width: 100%;
+    max-width: 38rem;
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem);
+    line-height: 1.04;
+    color: var(--white);
+    max-width: 16ch;
+  }
+
+  .hero__subtitle {
+    color: var(--pink);
+    font-size: clamp(1rem, 0.95rem + 0.45vw, 1.35rem);
+    line-height: 1.45;
+    max-width: 48ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .section-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .section-head-row .section-title {
+    margin-bottom: 0;
+  }
+
+  .projects-note {
+    margin-top: var(--space-2);
+    color: var(--pink);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .service-link-card {
+    text-decoration: none;
+    justify-content: space-between;
+    min-height: 13.5rem;
+  }
+
+  .service-link-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: var(--space-2);
+    color: var(--pink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: gap 240ms var(--ease-flow), color 240ms var(--ease-flow);
+  }
+
+  .service-link-card:hover .service-link-card__more,
+  .service-link-card:focus-visible .service-link-card__more {
+    color: var(--white);
+    gap: 0.7rem;
+  }
+
+  .clients-grid {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 720px) {
+    .clients-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .project-preview-grid {
+    display: grid;
+    gap: clamp(1rem, 2.2vw, 1.75rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+
+  .project-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    aspect-ratio: 4 / 3;
+    padding: var(--space-5);
+    border: 1.5px dashed rgba(253, 161, 175, 0.55);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--white);
+    background-color: rgba(253, 161, 175, 0.05);
+    transition: transform 320ms var(--ease-flow),
+      border-color 260ms var(--ease-flow),
+      background-color 260ms var(--ease-flow);
+  }
+
+  .project-slot:hover,
+  .project-slot:focus-visible {
+    border-color: var(--pink);
+    border-style: solid;
+    background-color: rgba(253, 161, 175, 0.12);
+    transform: translateY(-6px);
+  }
+
+  .project-slot__num {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-5);
+    color: var(--pink);
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    opacity: 0.55;
+    transition: transform 280ms var(--ease-flow), opacity 280ms var(--ease-flow);
+  }
+
+  .project-slot:hover .project-slot__num {
+    opacity: 1;
+    transform: translateX(6px);
+  }
+
+  .project-slot__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+  }
+
+  .project-slot__meta {
+    color: var(--pink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .snapshot-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  }
+
+  .compact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .compact-list__item {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-block: clamp(0.75rem, 1.5vw, 1.05rem);
+    border-bottom: var(--border-pink);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1rem + 0.9vw, 1.75rem);
+    line-height: 1.2;
+    transition: transform 260ms var(--ease-flow),
+      border-color 260ms var(--ease-flow),
+      color 260ms var(--ease-flow);
+  }
+
+  .compact-list__item:hover {
+    transform: translateX(8px);
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+
+  .compact-list__index {
+    color: var(--pink);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+
+  .closing {
+    padding-block: clamp(3.75rem, 8vw, 6.75rem);
+    text-align: center;
+  }
+
+  .closing__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .closing__actions {
+    margin-top: var(--space-2);
+  }
+</style>

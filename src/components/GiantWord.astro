@@ -1,0 +1,42 @@
+---
+interface Props {
+  text: string;
+  lang?: string;
+  direction?: 'left' | 'right';
+}
+
+const { text, lang, direction = 'left' } = Astro.props;
+---
+
+<div class="giant-word" aria-hidden="true">
+  <span class="giant-word__text" data-giant-word={direction} lang={lang}>
+    {text}
+  </span>
+</div>
+
+<style>
+  .giant-word {
+    position: relative;
+    width: 100%;
+    margin-top: clamp(1.75rem, 4.5vw, 3.5rem);
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    line-height: 0.78;
+    text-align: center;
+  }
+
+  .giant-word__text {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 15vw, 13.5rem);
+    line-height: 0.76;
+    letter-spacing: -0.02em;
+    color: var(--pink);
+    opacity: 0.28;
+    padding-inline: 0.12em;
+    transform: translateY(0.14em);
+    will-change: transform;
+  }
+</style>
