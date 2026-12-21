@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 
-const siteUrl = process.env.PUBLIC_SITE_URL || 'https://pravah-creative.example';
+const siteUrl = process.env.PUBLIC_SITE_URL || 'https://pravah-creative-studio.parcrestu.workers.dev';
 
 export default defineConfig({
   site: siteUrl,

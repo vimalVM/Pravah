@@ -10,7 +10,7 @@ export const SITE = {
   description:
     'Pravah Creative Studio — content creation, social media management, website development and workflow automation.',
   /** Canonical production URL — update before deploying. */
-  url: 'https://pravah-creative.example',
+  url: 'https://pravah-creative-studio.parcrestu.workers.dev',
   locale: 'en_IN',
 
   copy: {
