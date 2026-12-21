@@ -41,5 +41,9 @@ export const TEAM: readonly TeamMember[] = [
     name: 'Nirmit Gala',
     role: '',
     bio: '',
+    photoSrc: '/images/team/nirmit-gala.webp',
+    photoAlt: 'Portrait of Nirmit Gala',
+    photoWidth: 623,
+    photoHeight: 578,
   },
 ];
